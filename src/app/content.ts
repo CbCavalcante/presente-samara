@@ -39,7 +39,7 @@ export const CONTENT = {
     emblemCaption: 'Ide a José',
     quote: 'Como José, que serviu em silêncio, você serve com a voz.',
     items: [
-      { icon: 'lily' as IconName, tag: 'Devoção', title: 'Devoção a São José', text: 'Não sei como ela começou para você, como ele se tornou algo importante, mas sei que assim como São José fez e faz comigo, ele também fará por você!!! Nunca deixe de entregar seus planos para ele e confiar que grandes coisas aconteceram para você através da interceção dele.' },
+      { icon: 'lily' as IconName, tag: 'Devoção', title: 'Devoção a São José', text: 'Não sei como ela começou para você, como ele se tornou algo importante, mas sei que assim como São José fez e faz comigo, ele também fará por você!!! Nunca deixe de entregar seus planos para ele e confiar que grandes coisas acontecerão para você através da interceção dele.' },
       { icon: 'square' as IconName, tag: 'Oração', title: 'Prática de fé', text: 'Acho muito legal o fato de você sempre estar com um terço junto a si, é uma prática simples e bonita de transparecer a fé e de fortalecer os lugares por onde você passa.' },
     ],
   },

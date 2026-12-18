@@ -1,0 +1,52 @@
+<section class="videos" id="videos">
+  <div class="section videos__head section-head">
+    <p class="eyebrow" reveal>{{ c.kicker }}</p>
+    <h2 class="h2" reveal [revealDelay]="100">{{ c.title }}</h2>
+    <p class="lead videos__intro" reveal [revealDelay]="200">{{ c.intro }}</p>
+  </div>
+
+  <div class="videos__stage" reveal [revealDelay]="150">
+    <div class="videos__track" #track (scroll)="onScroll()" tabindex="0" aria-label="Vídeos de mensagens">
+      @for (v of items; track $index) {
+        <article class="videos__card">
+          <div class="videos__media">
+            @if (playing() === $index) {
+              <iframe
+                [src]="v.embed"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                [title]="'Mensagem de ' + v.name"
+              ></iframe>
+            } @else {
+              <button type="button" class="videos__play" (click)="play($index)" [attr.aria-label]="'Assistir mensagem de ' + v.name">
+                <img [src]="v.thumb" alt="" (error)="$any($event.target).hidden = true" />
+                <span class="videos__play-icon" aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+          <div class="videos__meta">
+            <h3 class="h3">{{ v.name }}</h3>
+            <p class="videos__role">{{ v.role }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <div class="section videos__controls" reveal="fade" [revealDelay]="250">
+    <span class="videos__count">
+      {{ pad(active() + 1) }} / {{ pad(items.length) }}
+    </span>
+
+    <div class="videos__dots" aria-hidden="true">
+      @for (v of items; track $index) {
+        <button type="button" [class.is-on]="$index === active()" (click)="scrollTo($index)" tabindex="-1"></button>
+      }
+    </div>
+
+    <div class="videos__arrows">
+      <button type="button" aria-label="Vídeo anterior" [disabled]="active() === 0" (click)="go(-1)">←</button>
+      <button type="button" aria-label="Próximo vídeo" [disabled]="active() === items.length - 1" (click)="go(1)">→</button>
+    </div>
+  </div>
+</section>
